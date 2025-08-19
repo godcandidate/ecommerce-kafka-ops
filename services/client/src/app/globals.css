@@ -15,6 +15,16 @@
   50% { transform: scale(1.05); }
 }
 
+@keyframes moveRight {
+  0%, 100% { transform: translateX(-20px); }
+  50% { transform: translateX(300px); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
 .animate-fadeIn {
   animation: fadeIn 0.6s ease-out;
 }

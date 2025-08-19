@@ -1,8 +1,16 @@
+"use client";
 import Pay from "@/components/Pay";
+import DeliveryAnimation from "@/components/DeliveryAnimation";
 import { Minus } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
 const Page = () => {
+  const [showDelivery, setShowDelivery] = useState(false);
+
+  if (showDelivery) {
+    return <DeliveryAnimation />;
+  }
   const cart = [
     {
       id: 1,
@@ -77,7 +85,7 @@ const Page = () => {
           ))}
         </div>
         <div className="w-full lg:w-1/3 lg:sticky lg:top-8 h-fit">
-          <Pay cart={cart} />
+          <Pay cart={cart} onPaymentSuccess={() => setShowDelivery(true)} />
         </div>
       </div>
     </div>

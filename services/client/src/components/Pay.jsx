@@ -5,18 +5,24 @@ import axios from "axios";
 import { LaptopMinimalCheck, Loader2, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 
-const Pay = ({ cart }) => {
+const Pay = ({ cart, onPaymentSuccess }) => {
   const total = cart.reduce((acc, item) => acc + item.price, 0).toFixed(2);
 
   const { isPending, isError, mutate, data } = useMutation({
     mutationFn: async (cart) => {
       const startTime = Date.now();
-      const response = await axios.post("http://localhost:8000/payment-service", {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+      const response = await axios.post(`${apiUrl}/payment-service`, {
         cart,
       });
       const endTime = Date.now();
       const duration = (endTime - startTime) / 1000;
       return { ...response, duration };
+    },
+    onSuccess: () => {
+      setTimeout(() => {
+        onPaymentSuccess?.();
+      }, 2000);
     },
   });
 
